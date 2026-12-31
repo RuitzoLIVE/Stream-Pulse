@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Official Twitch Glitch Silhouette -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M4.285,2L2.143,5.571V19.143H7.143V22L10.357,19.143H13.571L20.714,12V2H4.285ZM18.571,11.143L15.714,14H12.143L9.643,16.5V14H6.429V4.143H18.571V11.143Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M15.714,6.643H17.429V11.357H15.714V6.643ZM11.429,6.643H13.143V11.357H11.429V6.643Z" />
+</vector>

@@ -1,0 +1,176 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidChannelProfile(data, userId, channelId) {
+      return data.keys().hasAll([
+          'userId',
+          'platform',
+          'username',
+          'displayName',
+          'avatarUrl',
+          'currentViewers',
+          'followers',
+          'live',
+          'streamTitle',
+          'category',
+          'lastSyncedAt',
+          'lastError',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'platform',
+          'username',
+          'displayName',
+          'avatarUrl',
+          'currentViewers',
+          'followers',
+          'live',
+          'streamTitle',
+          'category',
+          'lastSyncedAt',
+          'lastError',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId
+        && data.platform is string && data.platform in ['TWITCH', 'KICK', 'YOUTUBE', 'INSTAGRAM'] && data.platform == channelId
+        && data.username is string && data.username.size() <= 64
+        && data.displayName is string && data.displayName.size() <= 80
+        && data.avatarUrl is string && data.avatarUrl.size() <= 512
+        && data.currentViewers is int && data.currentViewers >= 0 && data.currentViewers <= 100000000
+        && data.followers is int && data.followers >= 0 && data.followers <= 500000000
+        && data.live is bool
+        && data.streamTitle is string && data.streamTitle.size() <= 300
+        && data.category is string && data.category.size() <= 120
+        && data.lastSyncedAt is int && data.lastSyncedAt >= 0 && data.lastSyncedAt <= 9999999999999
+        && data.lastError is string && data.lastError.size() <= 500
+        && data.createdAt is timestamp && data.createdAt <= request.time
+        && data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidMetricSnapshot(data, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'platform',
+          'channelName',
+          'viewers',
+          'followers',
+          'live',
+          'streamTitle',
+          'category',
+          'source',
+          'timestamp',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'platform',
+          'channelName',
+          'viewers',
+          'followers',
+          'live',
+          'streamTitle',
+          'category',
+          'source',
+          'timestamp',
+          'createdAt'
+        ])
+        && data.userId is string && data.userId == userId
+        && data.platform is string && data.platform in ['TWITCH', 'KICK', 'YOUTUBE', 'INSTAGRAM']
+        && data.channelName is string && data.channelName.size() >= 1 && data.channelName.size() <= 80
+        && data.viewers is int && data.viewers >= 0 && data.viewers <= 100000000
+        && data.followers is int && data.followers >= 0 && data.followers <= 500000000
+        && data.live is bool
+        && data.streamTitle is string && data.streamTitle.size() <= 300
+        && data.category is string && data.category.size() <= 120
+        && data.source is string && data.source in ['API', 'MANUAL']
+        && data.timestamp is int && data.timestamp >= 0 && data.timestamp <= 9999999999999
+        && data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId}/channels/{channelId} {
+      allow get: if isOwner(userId) && isValidId(userId) && channelId in ['TWITCH', 'KICK', 'YOUTUBE', 'INSTAGRAM'];
+      allow list: if isOwner(userId) && isValidId(userId);
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && channelId in ['TWITCH', 'KICK', 'YOUTUBE', 'INSTAGRAM']
+        && isValidChannelProfile(incoming(), userId, channelId);
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && channelId in ['TWITCH', 'KICK', 'YOUTUBE', 'INSTAGRAM']
+        && isValidChannelProfile(incoming(), userId, channelId)
+        && incoming().userId == existing().userId
+        && incoming().platform == existing().platform
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'username',
+          'displayName',
+          'avatarUrl',
+          'currentViewers',
+          'followers',
+          'live',
+          'streamTitle',
+          'category',
+          'lastSyncedAt',
+          'lastError',
+          'updatedAt'
+        ]);
+      allow delete: if isOwner(userId) && isValidId(userId) && channelId in ['TWITCH', 'KICK', 'YOUTUBE', 'INSTAGRAM'];
+    }
+
+    match /users/{userId}/snapshots/{snapshotId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(snapshotId);
+      allow list: if isOwner(userId) && isValidId(userId);
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidId(snapshotId)
+        && isValidMetricSnapshot(incoming(), userId);
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidId(snapshotId)
+        && isValidMetricSnapshot(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().platform == existing().platform
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'channelName',
+          'viewers',
+          'followers',
+          'live',
+          'streamTitle',
+          'category',
+          'source',
+          'timestamp'
+        ]);
+      allow delete: if isOwner(userId) && isValidId(userId) && isValidId(snapshotId);
+    }
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

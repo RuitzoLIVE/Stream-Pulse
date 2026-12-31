@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "ChannelProfile": {
+      "title": "ChannelProfile",
+      "description": "Linked Twitch or Kick channel profile and latest synchronized metrics owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "description": "Firebase Auth UID of the owner." },
+        "platform": { "type": "string", "enum": ["TWITCH", "KICK", "YOUTUBE", "INSTAGRAM"], "description": "Streaming platform identifier." },
+        "username": { "type": "string", "maxLength": 64, "description": "Normalized channel username/login." },
+        "displayName": { "type": "string", "maxLength": 80, "description": "Channel display name." },
+        "avatarUrl": { "type": "string", "maxLength": 512, "description": "Channel avatar image URL." },
+        "currentViewers": { "type": "integer", "minimum": 0, "maximum": 100000000, "description": "Latest live viewer count." },
+        "followers": { "type": "integer", "minimum": 0, "maximum": 500000000, "description": "Latest follower count." },
+        "live": { "type": "boolean", "description": "Whether the channel is currently live." },
+        "streamTitle": { "type": "string", "maxLength": 300, "description": "Current or latest stream title." },
+        "category": { "type": "string", "maxLength": 120, "description": "Stream category or game name." },
+        "lastSyncedAt": { "type": "integer", "minimum": 0, "maximum": 9999999999999, "description": "Epoch milliseconds of the last sync." },
+        "lastError": { "type": "string", "maxLength": 500, "description": "Last synchronization error message, if any." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server last-updated timestamp." }
+      },
+      "required": [
+        "userId",
+        "platform",
+        "username",
+        "displayName",
+        "avatarUrl",
+        "currentViewers",
+        "followers",
+        "live",
+        "streamTitle",
+        "category",
+        "lastSyncedAt",
+        "lastError",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MetricSnapshot": {
+      "title": "MetricSnapshot",
+      "description": "Historical viewer and follower measurement captured from live API sync or manual entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "description": "Firebase Auth UID of the owner." },
+        "platform": { "type": "string", "enum": ["TWITCH", "KICK", "YOUTUBE", "INSTAGRAM"], "description": "Streaming platform identifier." },
+        "channelName": { "type": "string", "minLength": 1, "maxLength": 80, "description": "Display name of the channel." },
+        "viewers": { "type": "integer", "minimum": 0, "maximum": 100000000, "description": "Recorded viewer count." },
+        "followers": { "type": "integer", "minimum": 0, "maximum": 500000000, "description": "Recorded follower count." },
+        "live": { "type": "boolean", "description": "Whether the channel was live at capture time." },
+        "streamTitle": { "type": "string", "maxLength": 300, "description": "Optional stream title at capture time." },
+        "category": { "type": "string", "maxLength": 120, "description": "Optional category at capture time." },
+        "source": { "type": "string", "enum": ["API", "MANUAL"], "description": "Origin of the snapshot." },
+        "timestamp": { "type": "integer", "minimum": 0, "maximum": 9999999999999, "description": "Client-recorded epoch milliseconds for ordering." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." }
+      },
+      "required": [
+        "userId",
+        "platform",
+        "channelName",
+        "viewers",
+        "followers",
+        "live",
+        "streamTitle",
+        "category",
+        "source",
+        "timestamp",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/ChannelProfile" },
+      "description": "User-owned Twitch and Kick channel profiles keyed by platform ('TWITCH' or 'KICK')."
+    },
+    "/users/{userId}/snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/MetricSnapshot" },
+      "description": "User-owned historical stream metric snapshots."
+    }
+  }
+}

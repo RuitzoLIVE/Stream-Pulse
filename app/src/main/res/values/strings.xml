@@ -1,0 +1,193 @@
+<resources>
+    <string name="app_name">StreamPulse</string>
+    <string name="tagline">Centro de control unificado</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Panel</string>
+    <string name="nav_platforms">Canales</string>
+    <string name="nav_history">Historial</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">StreamPulse</string>
+    <string name="dashboard_subtitle">Twitch, Kick, YouTube e Instagram</string>
+    <string name="filter_all">Todo</string>
+    <string name="filter_twitch">Twitch</string>
+    <string name="filter_kick">Kick</string>
+    <string name="filter_youtube">YT</string>
+    <string name="filter_instagram">IG</string>
+    <string name="metric_live_viewers">Espectadores</string>
+    <string name="metric_avg_viewers">AVG</string>
+    <string name="metric_avg_subtitle">Promedio histórico</string>
+    <string name="metric_followers">Seguidores</string>
+    <string name="metric_followers_subtitle">Audiencia total</string>
+    <string name="status_live">EN VIVO</string>
+    <string name="status_offline">DESCONECTADO</string>
+    <string name="status_not_connected">Sin vincular</string>
+    <string name="action_sync">Sincronizar</string>
+    <string name="action_syncing">Actualizando…</string>
+    <string name="action_add_snapshot">Registrar</string>
+    <string name="action_connect_channels">Vincular canales</string>
+    <string name="section_audience_share">Distribución de audiencia</string>
+    <string name="section_viewer_trend">Tendencia de espectadores y AVG</string>
+    <string name="section_platform_comparison">Comparativa por plataforma</string>
+    <string name="section_recent_snapshots">Últimas mediciones</string>
+    <string name="empty_dashboard_title">Conecta tus canales</string>
+    <string name="empty_dashboard_body">Agrega tus cuentas de Twitch, Kick, YouTube o Instagram para seguir espectadores, AVG y seguidores en un solo panel.</string>
+    <string name="empty_chart_message">Aún no hay suficientes mediciones. Sincroniza tus canales o registra una sesión para ver la gráfica.</string>
+    <string name="last_sync_never">Sin sincronizar</string>
+    <string name="range_7">7 reg.</string>
+    <string name="range_30">30 reg.</string>
+    <string name="range_all">Todo</string>
+    <string name="peak_label">Pico</string>
+    <string name="sessions_label">Mediciones</string>
+
+    <!-- Platforms -->
+    <string name="platforms_title">Canales</string>
+    <string name="platforms_subtitle">Gestiona Twitch, Kick, YouTube e Instagram</string>
+    <string name="twitch_label">Twitch</string>
+    <string name="kick_label">Kick</string>
+    <string name="youtube_label">YouTube</string>
+    <string name="instagram_label">Instagram</string>
+    <string name="channel_username_hint">Nombre de usuario</string>
+    <string name="save_and_sync">Guardar y sincronizar</string>
+    <string name="twitch_credentials_hint">Para consultar Twitch en vivo, configura TWITCH_CLIENT_ID y TWITCH_ACCESS_TOKEN en el panel Secrets. También puedes registrar mediciones manuales.</string>
+    <string name="kick_public_hint">Kick usa su API pública de canal y se sincroniza directamente con tu nombre de usuario.</string>
+
+    <!-- History -->
+    <string name="history_title">Historial</string>
+    <string name="history_subtitle">Sesiones y registros guardados</string>
+    <string name="empty_history_title">Sin mediciones guardadas</string>
+    <string name="empty_history_body">Cada sincronización o registro manual se guarda aquí para calcular tu AVG real.</string>
+    <string name="delete_snapshot_cd">Eliminar medición</string>
+    <string name="manual_badge">Manual</string>
+    <string name="api_badge">En vivo</string>
+
+    <!-- Manual Entry Dialog -->
+    <string name="dialog_record_title">Registrar medición</string>
+    <string name="dialog_platform_label">Plataforma</string>
+    <string name="dialog_viewers_label">Espectadores actuales / sesión</string>
+    <string name="dialog_followers_label">Seguidores totales</string>
+    <string name="dialog_stream_title_label">Título o categoría (opcional)</string>
+    <string name="dialog_save">Guardar</string>
+    <string name="dialog_cancel">Cancelar</string>
+    <string name="validation_numbers">Ingresa números válidos mayores o iguales a 0.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_subtitle">Cuenta, apariencia y datos en la nube</string>
+    <string name="theme_section">Tema visual</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_system">Sistema</string>
+    <string name="connections_status_section">Estado de integración</string>
+    <string name="twitch_api_ready">Credenciales configuradas</string>
+    <string name="twitch_api_missing">Faltan credenciales en Secrets</string>
+    <string name="kick_api_ready">API pública disponible</string>
+    <string name="firestore_status_label">Firebase Firestore</string>
+    <string name="firestore_status_ready">Sincronización en la nube activa</string>
+    <string name="data_section">Datos en la nube</string>
+    <string name="clear_history">Borrar historial</string>
+    <string name="clear_history_confirm_title">¿Borrar todo el historial?</string>
+    <string name="clear_history_confirm_body">Se eliminarán todas tus mediciones guardadas en la nube y el AVG volverá a cero.</string>
+    <string name="export_note">Tus canales y mediciones se sincronizan automáticamente con tu cuenta de Google en Firebase Firestore.</string>
+
+    <!-- Onboarding & Twitch OAuth -->
+    <string name="onboarding_title">Conecta tus canales</string>
+    <string name="onboarding_subtitle">Conecta Twitch, Kick, YouTube e Instagram para unificar tus métricas desde el primer momento.</string>
+    <string name="onboarding_twitch_desc">Inicia sesión en la página oficial de Twitch para importar automáticamente tu perfil, espectadores, AVG y seguidores.</string>
+    <string name="onboarding_kick_desc">Solo escribe tu nombre de usuario de Kick y sincronizaremos tus datos públicos al instante.</string>
+    <string name="twitch_sign_in">Iniciar sesión con Twitch</string>
+    <string name="twitch_switch_account">Cambiar cuenta de Twitch</string>
+    <string name="twitch_sign_out">Cerrar sesión</string>
+    <string name="twitch_oauth_title">Iniciar sesión en Twitch</string>
+    <string name="twitch_oauth_open_browser">Abrir en navegador</string>
+    <string name="twitch_oauth_missing_client_id">Configura TWITCH_CLIENT_ID en el panel Secrets de AI Studio para habilitar el inicio de sesión con Twitch.</string>
+    <string name="twitch_oauth_connected">Sesión iniciada</string>
+    <string name="kick_connect">Conectar Kick</string>
+    <string name="onboarding_continue">Ir a mi panel</string>
+    <string name="onboarding_skip">Omitir por ahora</string>
+    <string name="onboarding_reopen">Configurar cuentas iniciales</string>
+
+    <!-- Google Auth -->
+    <string name="auth_subtitle">Tus métricas de Twitch, Kick, YouTube e Instagram, siempre sincronizadas</string>
+    <string name="auth_benefit_cloud_title">Respaldo automático en la nube</string>
+    <string name="auth_benefit_cloud_body">Guarda tus canales e historial en Firebase Firestore y recupéralos en cualquier dispositivo.</string>
+    <string name="auth_benefit_metrics_title">Panel unificado en tiempo real</string>
+    <string name="auth_benefit_metrics_body">Consulta espectadores en vivo, AVG y seguidores de Twitch, Kick, YouTube e Instagram en un solo lugar.</string>
+    <string name="auth_benefit_private_title">Acceso privado y seguro</string>
+    <string name="auth_benefit_private_body">Solo tú puedes ver y editar tus canales y registros vinculados.</string>
+    <string name="auth_continue_with_google">Continuar con Google</string>
+    <string name="auth_signing_in">Iniciando sesión…</string>
+    <string name="auth_error_generic">No se pudo completar el inicio de sesión. Intenta nuevamente.</string>
+    <string name="auth_footer_note">Tus datos se almacenan de forma segura en tu cuenta privada de Firebase.</string>
+    <string name="account_section">Cuenta</string>
+    <string name="account_default_name">Usuario de Google</string>
+    <string name="account_sign_out">Cerrar sesión de Google</string>
+
+    <!-- Twitch Device Code & Redirect Fallback -->
+    <string name="twitch_device_title">Autoriza Twitch en Chrome</string>
+    <string name="twitch_device_body">Se abrirá la página oficial de Twitch para activar tu dispositivo. Confirma que aparezca este código y pulsa Autorizar.</string>
+    <string name="twitch_device_waiting">Esperando autorización en Chrome…</string>
+    <string name="twitch_device_copy_cd">Copiar código de Twitch</string>
+    <string name="twitch_device_copied">Código copiado</string>
+    <string name="twitch_device_open_chrome">Abrir Twitch en Chrome</string>
+    <string name="twitch_fallback_title">Completar sesión de Twitch</string>
+    <string name="twitch_fallback_body">Si Chrome mostró error 404 al volver de Twitch, copia la dirección completa de la barra de Chrome y pégala aquí para vincular tu cuenta al instante.</string>
+    <string name="twitch_fallback_hint">Pega la URL de Chrome (…/#access_token=…)</string>
+    <string name="twitch_fallback_paste_action">Pegar del portapapeles</string>
+    <string name="twitch_fallback_connect">Conectar cuenta</string>
+    <string name="twitch_fallback_reopen">Abrir Twitch en Chrome</string>
+    <string name="twitch_fallback_tip">Tip: cambia Client Type a Public en Twitch Developer Console para activar el inicio automático sin redirecciones.</string>
+    <string name="auth_skip_for_now">Continuar sin cuenta (configurar después)</string>
+    <string name="auth_optional_note">Opcional: también puedes conectar Google más tarde desde Ajustes.</string>
+    <string name="account_local_title">Respaldo en la nube opcional</string>
+    <string name="account_local_body">Estás usando almacenamiento local en este dispositivo. Inicia sesión con Google para sincronizar tus canales e historial en Firebase Firestore.</string>
+    <string name="firestore_status_local">Modo local (sin cuenta de Google)</string>
+    <string name="data_section_local">Almacenamiento local</string>
+    <string name="export_note_local">Tus canales y mediciones se guardan solo en este dispositivo hasta que conectes tu cuenta de Google.</string>
+    <string name="clear_history_confirm_body_local">Se eliminarán todas las mediciones guardadas en este dispositivo y el AVG volverá a cero.</string>
+
+    <!-- YouTube & YouTube Studio -->
+    <string name="metric_subscribers">Suscriptores</string>
+    <string name="youtube_connect_google">Conectar YouTube con Google</string>
+    <string name="youtube_switch_channel">Cambiar canal</string>
+    <string name="youtube_disconnect">Desvincular</string>
+    <string name="youtube_open_studio">Abrir YouTube Studio</string>
+    <string name="youtube_open_studio_short">Studio</string>
+    <string name="youtube_studio_cd">Abrir YouTube Studio</string>
+    <string name="youtube_picker_title">Elige tu canal de YouTube</string>
+    <string name="youtube_picker_body">Detectamos estos canales en tu cuenta de Google. Selecciona cuál quieres monitorear en StreamPulse.</string>
+    <string name="youtube_selected_cd">Canal seleccionado</string>
+    <string name="youtube_desc">Inicia sesión con Google para detectar tus canales de YouTube y leer suscriptores, vistas, videos y directos en vivo.</string>
+    <string name="youtube_api_hint">Se conecta mediante Google OAuth de solo lectura (youtube.readonly). Detecta todos los canales vinculados a tu cuenta.</string>
+    <string name="youtube_status_label">YouTube Data API v3</string>
+    <string name="youtube_status_connected">Canal conectado con Google</string>
+    <string name="youtube_status_ready">Disponible al conectar Google</string>
+    <string name="youtube_videos_label">Videos</string>
+    <string name="youtube_total_views_label">Vistas totales</string>
+    <string name="youtube_sync_button">Sincronizar YouTube</string>
+    <string name="youtube_studio_error">No se pudo abrir YouTube Studio ni el navegador.</string>
+
+    <!-- Instagram Login (graph.instagram.com) -->
+    <string name="instagram_connect">Conectar Instagram</string>
+    <string name="instagram_reconnect">Reconectar</string>
+    <string name="instagram_open_app">Abrir Instagram</string>
+    <string name="instagram_open_app_short">Perfil</string>
+    <string name="instagram_open_app_cd">Abrir perfil en Instagram</string>
+    <string name="instagram_open_chrome">Abrir Instagram Login en Chrome</string>
+    <string name="instagram_dialog_title">Conectar con Instagram Login</string>
+    <string name="instagram_dialog_body">Compatible con cuentas de Creador o Empresa mediante graph.instagram.com. Inicia sesión en Chrome o pega tu User Access Token de Meta for Developers.</string>
+    <string name="instagram_token_hint">Pega tu Instagram User Access Token</string>
+    <string name="instagram_dialog_tip">Por seguridad no incluimos INSTAGRAM_APP_SECRET en la app. Usa el token generado en Meta Developers (API setup with Instagram Login) con instagram_business_basic e instagram_business_manage_insights.</string>
+    <string name="instagram_connect_confirm">Conectar</string>
+    <string name="instagram_desc">Conecta tu cuenta profesional (Creador o Empresa) por Instagram Login para seguir seguidores, publicaciones y alcance.</string>
+    <string name="instagram_api_hint">Usa Instagram API con Instagram Login (solo cuentas Creador o Empresa; el alcance requiere al menos 100 seguidores).</string>
+    <string name="instagram_status_label">Instagram Graph API</string>
+    <string name="instagram_status_connected">Cuenta conectada por Instagram Login</string>
+    <string name="instagram_status_ready">Disponible con Instagram Login</string>
+    <string name="instagram_posts_label">Publicaciones</string>
+    <string name="instagram_following_label">Siguiendo</string>
+    <string name="instagram_reach_label">Alcance/día</string>
+    <string name="instagram_open_error">No se pudo abrir Instagram ni el navegador.</string>
+</resources>

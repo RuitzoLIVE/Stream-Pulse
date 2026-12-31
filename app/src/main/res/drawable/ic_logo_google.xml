@@ -1,0 +1,19 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Official Google 4-color G mark -->
+    <path
+        android:fillColor="#4285F4"
+        android:pathData="M21.805,10.023H12.18v3.955h5.524c-0.238,1.275 -0.96,2.355 -2.045,3.08v2.56h3.305c1.933,-1.78 3.05,-4.402 3.05,-7.515c0,-0.722 -0.065,-1.418 -0.209,-2.08Z" />
+    <path
+        android:fillColor="#34A853"
+        android:pathData="M12.18,22c2.76,0 5.075,-0.915 6.766,-2.482l-3.305,-2.56c-0.915,0.614 -2.086,0.977 -3.461,0.977c-2.662,0 -4.916,-1.797 -5.722,-4.212H3.042v2.642C4.725,19.708 8.188,22 12.18,22Z" />
+    <path
+        android:fillColor="#FBBC05"
+        android:pathData="M6.458,13.723c-0.204,-0.614 -0.321,-1.27 -0.321,-1.946s0.117,-1.332 0.321,-1.946V7.189H3.042C2.349,8.57 1.955,10.128 1.955,11.777s0.394,3.207 1.087,4.588l3.416,-2.642Z" />
+    <path
+        android:fillColor="#EA4335"
+        android:pathData="M12.18,5.619c1.501,0 2.848,0.516 3.908,1.53l2.931,-2.931C17.25,2.568 14.935,1.555 12.18,1.555c-3.992,0 -7.455,2.292 -9.138,5.634l3.416,2.642c0.806,-2.415 3.06,-4.212 5.722,-4.212Z" />
+</vector>

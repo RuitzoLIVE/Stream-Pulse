@@ -1,0 +1,6 @@
+{
+  "name": "StreamPulse",
+  "description": "Panel unificado de métricas en tiempo real para Twitch y Kick: espectadores, promedio (AVG) y seguidores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
